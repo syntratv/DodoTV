@@ -134,6 +134,11 @@ export const CONSTANTS = {
   ],
 };
 
+// WhatsApp link for the free trial buttons (same request text as the pricing section button).
+export const FREE_TRIAL_URL = `${CONSTANTS.CONTACT.whatsappUrl}?text=${encodeURIComponent(
+  `Hi! I'd like to try the free 24-hour trial of ${FOCUS_KEYWORD}.`
+)}`;
+
 // ---------------------------------------------------------------------------
 // SEO METADATA GENERATOR
 // ---------------------------------------------------------------------------
@@ -147,10 +152,11 @@ export const generateSEOMetadata = (
     description ||
     `Looking for the best IPTV Provider? Dodo IPTV delivers 20,000+ live channels, premium IPTV Subscription plans, and 4K streaming across the UK, USA, and Australia. Start your free trial today!`;
 
-  // Enforces strict 50-60 character count for meta titles
-  const defaultTitle = `${pageName} | ${BRAND_NAME} - Premium IPTV Provider`;
-  const formattedTitle =
-    defaultTitle.length > 60 ? defaultTitle.substring(0, 60) : defaultTitle;
+  // Absolute title: the root layout template would otherwise append the brand a second time,
+  // and cutting at a fixed length left half words.
+  const formattedTitle = pageName.includes(BRAND_NAME)
+    ? pageName
+    : `${pageName} | ${BRAND_NAME} - Premium IPTV Provider`;
 
   const fullCanonicalUrl =
     path === '/'
@@ -158,7 +164,7 @@ export const generateSEOMetadata = (
       : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
   return {
-    title: formattedTitle,
+    title: { absolute: formattedTitle },
     description: defaultDescription,
     keywords: [
       ...CONSTANTS.PRIMARY_KEYWORDS,
@@ -183,9 +189,9 @@ export const generateSEOMetadata = (
       type: 'website',
       images: [
         {
-          url: `${SITE_URL}/img/og-image.webp`,
-          width: 1200,
-          height: 630,
+          url: `${SITE_URL}/img/structer.webp`,
+          width: 1254,
+          height: 1254,
           alt: `${BRAND_NAME} - ${FOCUS_KEYWORD}`,
         },
       ],
@@ -194,7 +200,7 @@ export const generateSEOMetadata = (
       card: 'summary_large_image',
       title: formattedTitle,
       description: defaultDescription,
-      images: [`${SITE_URL}/img/og-image.webp`],
+      images: [`${SITE_URL}/img/structer.webp`],
     },
     robots: {
       index: true,
@@ -230,7 +236,7 @@ export const generateOrganizationSchema = () => {
     '@id': ORGANIZATION_ID,
     name: BRAND_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/img/iptv-logo.webp`,
+    logo: `${SITE_URL}/img/logo.png`,
     description:
       'Dodo IPTV is a premium IPTV Provider delivering high-definition live television, local broadcasts, premium IPTV Subscription plans, and 4K sports streaming across the UK, USA, and Australia.',
     address: {
@@ -301,7 +307,7 @@ export const generateLocalBusinessSchema = () => {
     '@id': `${SITE_URL}/#localbusiness`,
     name: BRAND_NAME,
     url: SITE_URL,
-    image: `${SITE_URL}/img/og-image.webp`,
+    image: `${SITE_URL}/img/structer.webp`,
     description:
       'Dodo IPTV Subscription service offering 4K live TV, sports, and VOD streaming to households across London, New York, Sydney, and major cities throughout the UK, USA, and Australia.',
     priceRange: '$$',

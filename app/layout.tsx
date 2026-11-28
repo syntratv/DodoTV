@@ -1,29 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { Poppins, Montserrat } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import './globals.css';
 import Header from './components/Header';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Footer from './components/Footer';
 import { CONSTANTS } from '@/lib/seo';
+import { channelsData } from '@/lib/channels-data';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Loading from './components/loading';
 
 const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
   variable: '--font-poppins',
   display: 'swap',
 });
 
-const montserrat = Montserrat({
-  weight: ['400', '500', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
-
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
+
+// Only what the footer shows; the full channel catalogue stays on the server.
+const FOOTER_CHANNELS = channelsData.map(({ slug, name }) => ({
+  slug,
+  name: name.replace(/\s*\([^)]*\)/g, ''),
+}));
 
 // ---------------------------------------------------------------------------
 // SEO SAFETY HELPERS
@@ -118,8 +117,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/img/structer.webp`,
-        width: 1200,
-        height: 630,
+        width: 1254,
+        height: 1254,
         alt: 'Best IPTV Provider - 36,000+ live channels in 4K Ultra HD',
       },
     ],
@@ -154,16 +153,7 @@ export const metadata: Metadata = {
       { url: '/img/favicons/apple-touch-icon-152x152.png', sizes: '152x152', type: 'image/png' },
       { url: '/img/favicons/apple-touch-icon-180x180.png', sizes: '180x180', type: 'image/png' },
     ],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/img/favicons/safari-pinned-tab.svg',
-        color: '#04208B',
-      },
-    ],
   },
-
-  manifest: '/img/favicons/site.webmanifest',
 
   appleWebApp: {
     capable: true,
@@ -173,8 +163,6 @@ export const metadata: Metadata = {
 
   other: {
     'msapplication-TileColor': '#04208B',
-    'msapplication-TileImage': '/img/favicons/mstile-144x144.png',
-    'msapplication-config': '/img/favicons/browserconfig.xml',
   },
 
   category: 'entertainment',
@@ -219,7 +207,7 @@ const OrganizationSchema = () => (
         name: CONSTANTS.BRAND_NAME,
         alternateName: `${CONSTANTS.BRAND_NAME} Streaming`,
         url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        logo: `${SITE_URL}/img/logo.png`,
         image: `${SITE_URL}/img/structer.webp`,
         description: `${CONSTANTS.BRAND_NAME} is the best IPTV Provider with 36,000+ live channels and 120,000+ movies and TV shows in 4K Ultra HD. Instant email setup, free trial available, and flexible pricing with no contract.`,
         contactPoint: {
@@ -271,16 +259,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-US" suppressHydrationWarning className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-      </head>
       <body
-        className={`${poppins.className} ${montserrat.variable} antialiased min-h-screen bg-[#04208B] text-[#EDEADE] selection:bg-[#FFD532] selection:text-[#04208B]`}
+        className={`${poppins.className} antialiased min-h-screen bg-[#04208B] text-[#EDEADE] selection:bg-[#FFD532] selection:text-[#04208B]`}
         suppressHydrationWarning
       >
         <OrganizationSchema />
@@ -289,7 +269,7 @@ export default function RootLayout({
         <Loading />
         <Header />
         <main className="relative z-10">{children}</main>
-        <Footer />
+        <Footer channels={FOOTER_CHANNELS} />
 
         <GoogleAnalytics gaId="G-WF2QTPGT4L" />
         <FloatingWhatsApp />

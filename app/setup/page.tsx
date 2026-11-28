@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { LazyMotion, domAnimation, m, useInView } from 'framer-motion';
 import { CONSTANTS } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,6 +35,7 @@ import {
 } from 'lucide-react';
 import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
 import ShareButtons from '../components/ShareButtons';
+import { useDialog } from '../components/useDialog';
 
 const FOCUS_KEYWORD = CONSTANTS.FOCUS_KEYWORD;
 const SECONDARY_KEYWORD = CONSTANTS.SECONDARY_FOCUS_KEYWORD;
@@ -412,7 +414,7 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
     <div ref={ref} className="relative">
       <div className="flex gap-4 md:gap-6">
         <div className="flex flex-col items-center shrink-0">
-          <motion.div
+          <m.div
             className={`w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center z-10 transition-all duration-500 ${
               isInView
                 ? 'bg-[#FFD532] shadow-[0_0_25px_rgba(255,213,50,0.45)] scale-110'
@@ -425,25 +427,25 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
             <span className={`text-xl md:text-2xl font-black transition-all duration-300 ${isInView ? 'text-[#04208B]' : 'text-[#FFD532]'}`}>
               {step.number}
             </span>
-          </motion.div>
+          </m.div>
           {!isLast && (
-            <motion.div
+            <m.div
               className="relative w-0.5 flex-1 min-h-[60px] my-3"
               initial={{ opacity: 0 }}
               animate={{ opacity: isInView ? 1 : 0 }}
               transition={{ delay: index * 0.12 + 0.3 }}
             >
-              <motion.div
+              <m.div
                 className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b from-[#FFD532] to-[#1C65CE]"
                 initial={{ height: 0 }}
                 animate={{ height: isInView ? '100%' : 0 }}
                 transition={{ duration: 0.8, delay: index * 0.12 + 0.2 }}
               />
-            </motion.div>
+            </m.div>
           )}
         </div>
 
-        <motion.div
+        <m.div
           className="flex-1 pb-10 md:pb-12"
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: isInView ? 1 : 0, x: isInView ? 0 : -30 }}
@@ -506,7 +508,7 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
                 {step.stats.map((s: any) => (
                   <div key={s.label} className="rounded-xl bg-[#04208B] text-center py-3 px-2 border border-[#FFD532]/30">
-                    <div className="text-base md:text-lg font-black text-[#FFD532] leading-none">{s.value}</div>
+                    <div className="text-sm min-[360px]:text-base md:text-lg font-black text-[#FFD532] leading-none">{s.value}</div>
                     <div className="text-[9px] md:text-[10px] font-black uppercase tracking-wider text-[#EDEADE] mt-1">{s.label}</div>
                   </div>
                 ))}
@@ -534,7 +536,7 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
             )}
 
             {isInView && step.tip && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.2 }}
@@ -547,12 +549,50 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
                   <p className="text-[#1C65CE] font-black text-[10px] uppercase tracking-wider">Pro Tip</p>
                   <p className="text-[#04208B]/75 text-xs font-medium mt-0.5">{step.tip}</p>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// VIDEO MODAL
+// ---------------------------------------------------------------------------
+function VideoModal({ onClose }: { onClose: () => void }) {
+  const { dialogRef, closeRef } = useDialog(onClose);
+  const title = `Setup ${FOCUS_KEYWORD} - Complete Installation Tutorial`;
+
+  // Portalled to <body> so the header and chat button cannot cover it.
+  return createPortal(
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      {/* Width is limited by screen height too, so the close button stays visible on phones held sideways. */}
+      <div className="relative w-full max-w-[min(56rem,calc((100dvh-8rem)*16/9))]">
+        <button ref={closeRef} onClick={onClose} className="absolute -top-12 right-0 text-[#EDEADE]/60 hover:text-[#FFD532] transition-colors cursor-pointer flex items-center gap-2 text-xs sm:text-sm font-bold z-10 uppercase tracking-widest">
+          <X className="w-5 h-5 shrink-0" /> Close Video
+        </button>
+        <div className="relative pb-[56.25%] h-0 rounded-2xl overflow-hidden shadow-2xl border-2 border-[#1C65CE] bg-black">
+          <iframe
+            className="absolute top-0 left-0 w-full h-full"
+            src="https://www.youtube.com/embed/9pZOoS-1NHg?autoplay=1&rel=0&modestbranding=1"
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </div>,
+    document.body
   );
 }
 
@@ -565,28 +605,12 @@ export default function SetupPage() {
   const [openFaqIndex, setOpenIndex] = useState<number | null>(0);
   const currentData = stepData[activeDevice as keyof typeof stepData];
   const CurrentIcon = currentData.icon;
-  const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVideoOpen(false), 1500);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const closeVideo = () => {
-    setIsVideoOpen(false);
-    if (iframeRef.current) iframeRef.current.src = '';
-  };
-
-  const openVideo = () => {
-    setIsVideoOpen(true);
-    setTimeout(() => {
-      if (iframeRef.current) {
-        iframeRef.current.src = 'https://www.youtube.com/embed/9pZOoS-1NHg?autoplay=1&rel=0';
-      }
-    }, 100);
-  };
+  const closeVideo = () => setIsVideoOpen(false);
+  const openVideo = () => setIsVideoOpen(true);
 
   return (
+    <LazyMotion features={domAnimation}>
     <div className="flex flex-col min-h-screen bg-[#04208B]">
 
       {/* ==========================================================
@@ -602,7 +626,6 @@ export default function SetupPage() {
             priority
             className="w-full h-full object-cover brightness-[0.2]"
             sizes="100vw"
-            quality={85}
           />
           <div className="absolute inset-0 bg-[#04208B]/5" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#04208B] via-transparent to-[#04208B]/0" />
@@ -618,40 +641,40 @@ export default function SetupPage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#1C65CE]/15 blur-[150px] rounded-full pointer-events-none z-0" />
 
         <div className="max-w-4xl mx-auto px-4 pt-24 text-center relative z-10 flex flex-col items-center justify-center">
-          <FadeInStagger className="flex flex-col items-center justify-center text-center">
-            <FadeInItem>
+          <div className="flex flex-col items-center justify-center text-center">
+            <div className="hero-enter hero-enter-item">
               <div className="inline-flex items-center gap-2 bg-[#1C65CE] px-4 py-2 rounded-full mb-6 shadow-md border border-[#FFD532]/30">
                 <Sparkles className="w-4 h-4 text-[#FFD532]" />
                 <span className="text-[#EDEADE] font-black text-xs uppercase tracking-widest">
                   Easy {FOCUS_KEYWORD} Setup
                 </span>
               </div>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div className="hero-enter hero-enter-item" style={{ animationDelay: '0.15s' }}>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-[#EDEADE] tracking-tighter uppercase mb-6 leading-none text-center">
                 SETUP {FOCUS_KEYWORD.toUpperCase()} <br />
                 <span className="text-[#FFD532]">IN UNDER 10 MINUTES</span>
               </h1>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div className="hero-enter hero-enter-item" style={{ animationDelay: '0.30s' }}>
               <p className="text-base sm:text-lg md:text-xl text-[#EDEADE]/80 font-bold max-w-2xl mx-auto leading-relaxed px-2 text-center mb-6">
                 Install <strong className="text-[#EDEADE]">IPTV Smarter Pro</strong> and let our support team handle the rest on WhatsApp. {FOCUS_KEYWORD} setup made simple for Firestick, Smart TV, Apple, and PC or Mac.
               </p>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div className="hero-enter hero-enter-item" style={{ animationDelay: '0.45s' }}>
               <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-[#EDEADE]/60 text-xs md:text-sm font-black uppercase tracking-widest">
                 <span className="flex items-center gap-2"><Lock className="w-4 h-4 text-[#FFD532]" /> Secure Setup</span>
                 <span className="flex items-center gap-2"><Zap className="w-4 h-4 text-[#FFD532]" /> 10 Min Setup</span>
                 <span className="flex items-center gap-2"><Headphones className="w-4 h-4 text-[#FFD532]" /> 24/7 Support</span>
                 <span className="flex items-center gap-2"><Users className="w-4 h-4 text-[#FFD532]" /> 50,000+ Viewers</span>
               </div>
-            </FadeInItem>
+            </div>
 
 
-            <FadeInItem className="mt-8 relative flex justify-center">
+            <div className="hero-enter hero-enter-item mt-8 relative flex justify-center" style={{ animationDelay: '0.60s' }}>
               <button
                 onClick={openVideo}
                 className="inline-flex items-center justify-center p-2 rounded-full bg-[#EDEADE]/10 border border-[#EDEADE]/20 hover:border-[#FFD532]/60 transition-all duration-300 relative z-10 shadow-inner group cursor-pointer"
@@ -670,8 +693,8 @@ export default function SetupPage() {
                 </div>
               </button>
               <div className="absolute inset-0 rounded-full bg-[#FFD532]/15 animate-pulse blur-md scale-110 pointer-events-none" />
-            </FadeInItem>
-          </FadeInStagger>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -764,7 +787,7 @@ export default function SetupPage() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C65CE] text-[#EDEADE] font-black uppercase text-xs tracking-widest mb-4 shadow-md max-w-full border border-[#FFD532]/30">
             <CurrentIcon className="w-4 h-4 text-[#FFD532] shrink-0" />
-            <span className="truncate">{currentData.title}</span>
+            <span className="text-center">{currentData.title}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#EDEADE] mb-4 uppercase tracking-tighter">
             Setup {FOCUS_KEYWORD} <span className="text-[#FFD532]">Step by Step</span>
@@ -781,7 +804,7 @@ export default function SetupPage() {
         </div>
 
         {/* Success Card */}
-        <motion.div
+        <m.div
           className="text-center mt-12 p-6 sm:p-8 md:p-10 rounded-3xl bg-[#EDEADE] border-4 border-[#FFD532] shadow-2xl"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -803,7 +826,7 @@ export default function SetupPage() {
               View Plans
             </Link>
           </div>
-        </motion.div>
+        </m.div>
       </section>
 
       {/* ==========================================================
@@ -1036,29 +1059,8 @@ export default function SetupPage() {
       {/* ==========================================================
           VIDEO MODAL
       ========================================================== */}
-      {isVideoOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
-          onClick={(e) => { if (e.target === e.currentTarget) closeVideo(); }}
-        >
-          <div className="relative w-full max-w-4xl">
-            <button onClick={closeVideo} className="absolute -top-12 right-0 text-[#EDEADE]/60 hover:text-[#FFD532] transition-colors cursor-pointer flex items-center gap-2 text-xs sm:text-sm font-bold z-10 uppercase tracking-widest">
-              <X className="w-5 h-5 shrink-0" /> Close Video
-            </button>
-            <div className="relative pb-[56.25%] h-0 rounded-2xl overflow-hidden shadow-2xl border-2 border-[#1C65CE] bg-black">
-              <iframe
-                ref={iframeRef}
-                className="absolute top-0 left-0 w-full h-full"
-                src="https://www.youtube.com/embed/9pZOoS-1NHg?autoplay=1&rel=0&modestbranding=1"
-                title={`Setup ${FOCUS_KEYWORD} - Complete Installation Tutorial`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      {isVideoOpen && <VideoModal onClose={closeVideo} />}
     </div>
+    </LazyMotion>
   );
 }

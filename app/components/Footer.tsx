@@ -1,10 +1,13 @@
-'use client';
+"use client";
 
+// Client component so that page data carries only a reference to the footer
+// instead of a copy of all its markup. The channel catalogue must not be
+// imported here: the layout passes in just the names and slugs.
 import Link from "next/link";
 import Image from "next/image";
 import { CONSTANTS } from "@/lib/seo";
-import { channelsData } from "@/lib/channels-data";
 import { Facebook, Instagram, Twitter } from "lucide-react";
+import CurrentYear from "./CurrentYear";
 
 // ---------------------------------------------------------------------------
 // Lightweight Circular Flags (US, CA, UK, AU)
@@ -91,7 +94,9 @@ const legalLinks = [
   { name: 'DMCA Policy', href: '/dmca' },
 ];
 
-export default function Footer() {
+export type FooterChannel = { slug: string; name: string };
+
+export default function Footer({ channels }: { channels: FooterChannel[] }) {
   return (
     <footer className="relative bg-[#04208B] text-[#EDEADE] pt-16 border-t-4 border-[#1C65CE] overflow-hidden">
       {/* Top Accent Line */}
@@ -211,13 +216,14 @@ export default function Footer() {
               Channel Packages
             </h3>
             <ul className="space-y-3 text-sm font-bold">
-              {channelsData.map((category) => (
+              {channels.map((category) => (
                 <li key={category.slug}>
                   <Link
                     href={`/channels/${category.slug}`}
+                    prefetch={false}
                     className="text-[#EDEADE]/80 hover:text-[#FFD532] transition-colors block"
                   >
-                    {category.name.replace(/\s*\([^)]*\)/g, "")}
+                    {category.name}
                   </Link>
                 </li>
               ))}
@@ -234,6 +240,8 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
+                    // About is a normal page; the policies are rarely opened.
+                    prefetch={link.href === "/about" ? undefined : false}
                     className="text-[#EDEADE]/80 hover:text-[#FFD532] transition-colors"
                   >
                     {link.name}
@@ -255,7 +263,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
           {/* Copyright text */}
           <p className="text-base md:text-sm font-extrabold text-[#EDEADE] tracking-wide text-center md:text-left drop-shadow-sm">
-            © {new Date().getFullYear()} <span className="text-[#FFD532]">{CONSTANTS.FOCUS_KEYWORD}</span>. All rights reserved.
+            © <CurrentYear /> <span className="text-[#FFD532]">{CONSTANTS.FOCUS_KEYWORD}</span>. All rights reserved.
           </p>
 
           {/* Payment cards on cream shell */}

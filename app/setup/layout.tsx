@@ -75,8 +75,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/img/structer.webp`,
-        width: 1200,
-        height: 630,
+        width: 1254,
+        height: 1254,
         alt: `${BRAND} Setup Guide for Firestick, Smart TV and Mobile`,
       },
     ],
@@ -121,7 +121,7 @@ const SetupPageSchema = () => {
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
         url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        logo: `${SITE_URL}/img/logo.png`,
         email: CONSTANTS.CONTACT?.email || '',
         telephone: CONSTANTS.CONTACT?.phone || '',
         contactPoint: {
@@ -151,8 +151,8 @@ const SetupPageSchema = () => {
         image: {
           '@type': 'ImageObject',
           url: `${SITE_URL}/img/structer.webp`,
-          width: 1200,
-          height: 630,
+          width: 1254,
+          height: 1254,
         },
         supply: [
           {
@@ -342,7 +342,7 @@ export default function SetupLayout({
   return (
     <div className="w-full overflow-x-hidden min-h-screen flex flex-col bg-[#04208B] text-[#EDEADE]">
       <SetupPageSchema />
-      <main className="flex-grow w-full">{children}</main>
+      <div className="flex-grow w-full">{children}</div>
     </div>
   );
 }

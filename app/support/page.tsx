@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
+import { useDialog } from '../components/useDialog';
 import { CONSTANTS } from '@/lib/seo';
 import {
   Mail,
@@ -45,7 +47,10 @@ const Toast = ({
   }, [onClose]);
 
   return (
-    <div className="fixed top-24 right-4 z-50 max-w-md w-full animate-slide-in">
+    <div
+      role={type === 'error' ? 'alert' : 'status'}
+      className="fixed top-24 left-4 right-4 sm:left-auto sm:w-full z-50 max-w-md animate-slide-in"
+    >
       <div
         className={`rounded-2xl p-6 shadow-2xl border-4 backdrop-blur-xl ${
           type === 'success' ? 'bg-[#EDEADE] border-green-600' : 'bg-[#EDEADE] border-[#1C65CE]'
@@ -83,16 +88,25 @@ const Toast = ({
 // SUCCESS POPUP
 // ---------------------------------------------------------------------------
 const SuccessPopup = ({ onClose }: { onClose: () => void }) => {
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md animate-fade-in p-4">
-      <div className="bg-[#EDEADE] border-4 border-[#FFD532] rounded-3xl p-8 md:p-12 max-w-md w-full shadow-2xl text-center animate-scale-up">
+  const { dialogRef, closeRef } = useDialog(onClose);
+
+  // Portalled to <body> so the header and chat button cannot cover it.
+  return createPortal(
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="support-success-title"
+      className="fixed inset-0 z-50 flex overflow-y-auto bg-black/90 backdrop-blur-md animate-fade-in p-4"
+    >
+      <div className="m-auto bg-[#EDEADE] border-4 border-[#FFD532] rounded-3xl p-8 md:p-12 max-w-md w-full shadow-2xl text-center animate-scale-up">
         <div className="w-24 h-24 rounded-full bg-green-600/20 flex items-center justify-center mx-auto mb-6">
           <div className="w-16 h-16 rounded-full bg-green-600/30 flex items-center justify-center">
             <CheckCircle2 className="w-10 h-10 text-green-600" />
           </div>
         </div>
 
-        <h3 className="text-2xl md:text-3xl font-black text-[#04208B] mb-3 uppercase tracking-tight">
+        <h3 id="support-success-title" className="text-2xl md:text-3xl font-black text-[#04208B] mb-3 uppercase tracking-tight">
           Message Sent!
         </h3>
 
@@ -121,13 +135,15 @@ const SuccessPopup = ({ onClose }: { onClose: () => void }) => {
         </div>
 
         <button
+          ref={closeRef}
           onClick={onClose}
           className="w-full py-4 rounded-full bg-[#FFD532] text-[#04208B] font-black text-sm uppercase tracking-widest hover:bg-[#E5BE1F] transition-transform hover:scale-105 shadow-md cursor-pointer border border-[#04208B]/20"
         >
           Got it
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
@@ -142,7 +158,6 @@ export default function SupportPage() {
     message: '',
   });
 
-  const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -156,26 +171,25 @@ export default function SupportPage() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
 
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+    const encodedMsg = encodeURIComponent(
+      `Hi ${BRAND},\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\nMessage: ${formData.message}`
+    );
+    // Must run directly inside the click: browsers block windows opened after a delay.
+    const chat = window.open(`${whatsappBaseUrl}?text=${encodedMsg}`, '_blank');
 
-      const encodedMsg = encodeURIComponent(
-        `Hi ${BRAND},\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\nMessage: ${formData.message}`
-      );
-      window.open(`${whatsappBaseUrl}?text=${encodedMsg}`, '_blank');
-
-      setShowSuccessPopup(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setToast({ message: 'Your message was sent successfully!', type: 'success' });
-    } catch {
+    if (!chat) {
+      // Blocked: keep what the visitor typed so they can try again.
       setToast({ message: 'Sending failed. Please try again via WhatsApp.', type: 'error' });
-    } finally {
-      setLoading(false);
+      return;
     }
+    chat.opener = null;
+
+    setShowSuccessPopup(true);
+    setFormData({ name: '', email: '', subject: '', message: '' });
+    setToast({ message: 'Your message was sent successfully!', type: 'success' });
   };
 
   const startWhatsAppChat = () => {
@@ -265,7 +279,7 @@ export default function SupportPage() {
         <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_rgba(28,101,206,0.25),_transparent_50%)] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center justify-center">
-          <FadeIn>
+          <div className="hero-enter">
             <div className="inline-flex items-center gap-2 bg-[#1C65CE] px-4 py-2 rounded-full mb-6 shadow-md border border-[#FFD532]/30">
               <Mail className="w-4 h-4 text-[#FFD532]" />
               <span className="text-[#EDEADE] font-black text-xs uppercase tracking-widest">
@@ -280,7 +294,7 @@ export default function SupportPage() {
             <p className="text-lg md:text-xl text-[#EDEADE]/80 font-bold max-w-2xl mx-auto leading-relaxed">
               Questions about our IPTV channels, Smart TV setup, or payments? Our support team is available 24/7 via WhatsApp, email, and live chat.
             </p>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
@@ -413,43 +427,10 @@ export default function SupportPage() {
 
                   <button
                     type="submit"
-                    disabled={loading}
-                    className={`w-full py-4 rounded-xl bg-gradient-to-r from-[#FFD532] to-[#E5BE1F] text-[#04208B] font-black text-sm uppercase tracking-widest transition-all flex items-center justify-center gap-3 border border-[#04208B]/20 ${
-                      loading
-                        ? 'opacity-70 cursor-not-allowed'
-                        : 'hover:scale-[1.01] hover:shadow-xl cursor-pointer'
-                    }`}
+                    className="w-full py-4 rounded-xl bg-gradient-to-r from-[#FFD532] to-[#E5BE1F] text-[#04208B] font-black text-sm uppercase tracking-widest transition-all flex items-center justify-center gap-3 border border-[#04208B]/20 hover:scale-[1.01] hover:shadow-xl cursor-pointer"
                   >
-                    {loading ? (
-                      <>
-                        <svg
-                          className="animate-spin h-5 w-5 text-[#04208B]"
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          />
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                          />
-                        </svg>
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-5 h-5" />
-                        Send Message
-                      </>
-                    )}
+                    <Send className="w-5 h-5" />
+                    Send Message
                   </button>
                 </form>
               </div>

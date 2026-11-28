@@ -97,7 +97,6 @@ export default function PricingPage() {
             priority
             className="w-full h-full object-cover brightness-[0.2]"
             sizes="100vw"
-            quality={85}
           />
           <div className="absolute inset-0 bg-[#04208B]/5" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#000814] via-transparent to-[#04208B]/0" />
@@ -117,30 +116,30 @@ export default function PricingPage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#1C65CE]/15 blur-[150px] rounded-full pointer-events-none z-0" />
 
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10 flex flex-col items-center justify-center">
-          <FadeInStagger className="flex flex-col items-center justify-center text-center">
-            <FadeInItem>
+          <div className="flex flex-col items-center justify-center text-center">
+            <div className="hero-enter hero-enter-item">
               <div className="inline-flex items-center gap-2 bg-[#1C65CE] px-4 py-2 rounded-full mb-6 shadow-md border border-[#FFD532]/30">
                 <Sparkles className="w-4 h-4 text-[#FFD532]" />
                 <span className="text-[#EDEADE] font-black text-xs uppercase tracking-widest">
                   Best Value IPTV Subscription Plans 2026
                 </span>
               </div>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
-              <h1 className="text-5xl md:text-7xl font-black text-[#EDEADE] tracking-tighter uppercase mb-6 leading-none text-center">
+            <div className="hero-enter hero-enter-item" style={{ animationDelay: '0.15s' }}>
+              <h1 className="text-[2.5rem] min-[360px]:text-5xl md:text-7xl font-black text-[#EDEADE] tracking-tighter uppercase mb-6 leading-none text-center">
                 IPTV SUBSCRIPTION PLANS & <br />
                 <span className="text-[#FFD532]">BEST PRICING</span>
               </h1>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div className="hero-enter hero-enter-item" style={{ animationDelay: '0.30s' }}>
               <p className="text-lg md:text-xl text-[#EDEADE]/80 font-bold max-w-2xl mx-auto leading-relaxed px-2 text-center mb-6">
                 Stream 36,000+ live channels and 120,000+ movies and TV shows in 4K on any device. Try it free first, get instant activation, and pay with zero hassle.
               </p>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div className="hero-enter hero-enter-item" style={{ animationDelay: '0.45s' }}>
               <div className="flex flex-wrap justify-center gap-6 text-[#EDEADE]/60 text-xs md:text-sm font-black uppercase tracking-widest">
                 <span className="flex items-center gap-2">
                   <Lock className="w-4 h-4 text-[#FFD532]" /> Instant Activation
@@ -152,8 +151,8 @@ export default function PricingPage() {
                   <ThumbsUp className="w-4 h-4 text-[#FFD532]" /> Free Trial First
                 </span>
               </div>
-            </FadeInItem>
-          </FadeInStagger>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -472,7 +471,7 @@ export default function PricingPage() {
                 Choose Your Plan
               </Link>
               <Link
-                href="/firestick-setup"
+                href="/setup"
                 className="w-full sm:w-auto text-center whitespace-nowrap px-8 py-4 rounded-full bg-[#04208B] text-[#EDEADE] font-black uppercase tracking-widest text-sm transition-transform hover:scale-105 border-2 border-[#04208B]"
               >
                 Setup Guide

@@ -95,8 +95,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/img/structer.webp`,
-        width: 1200,
-        height: 630,
+        width: 1254,
+        height: 1254,
         alt: `${BRAND} Blog - Setup Guides and Streaming Tips`,
       },
     ],
@@ -297,7 +297,7 @@ const BlogSchema = () => {
 // ---------------------------------------------------------------------------
 // BLOG CARD COMPONENT
 // ---------------------------------------------------------------------------
-function BlogCard({ post, priority = false }: { post: any; priority?: boolean }) {
+function BlogCard({ post }: { post: any }) {
   const categoryId = getPostCategory(post);
   const categoryLabel = getCategoryLabel(categoryId);
   const readTime = getReadTime(post);
@@ -314,8 +314,7 @@ function BlogCard({ post, priority = false }: { post: any; priority?: boolean })
           alt={`${post.title} - ${BRAND} blog`}
           width={800}
           height={500}
-          priority={priority}
-          loading={priority ? 'eager' : 'lazy'}
+          loading="lazy"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
         />
@@ -555,11 +554,10 @@ export default function BlogListing() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {currentPosts.map((post, i) => (
+            {currentPosts.map((post) => (
               <BlogCard
                 key={postKey(post)}
                 post={post}
-                priority={i < 3}
               />
             ))}
           </div>

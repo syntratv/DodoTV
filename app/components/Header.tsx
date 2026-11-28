@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { CONSTANTS } from '@/lib/seo';
 
@@ -11,6 +11,9 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,6 +39,51 @@ export default function Header() {
     };
   }, [isOpen]);
 
+  // While the drawer is open: Escape closes it, Tab cannot reach the page
+  // behind it, and widening to the desktop layout closes it.
+  // Tab is handled on key press rather than by setting `inert` on the page:
+  // `inert` makes the browser restyle every element, which delayed the menu.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    // Hides the covered page from screen readers without restyling it.
+    const behind = document.querySelectorAll<HTMLElement>('body > main, body > footer');
+    behind.forEach((el) => el.setAttribute('aria-hidden', 'true'));
+
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      // Cycle through the visible controls of the header and the drawer.
+      const stops = [headerRef.current, drawerRef.current]
+        .flatMap((el) => Array.from(el?.querySelectorAll<HTMLElement>('a[href], button') ?? []))
+        .filter((el) => el.getClientRects().length > 0);
+      if (stops.length === 0) return;
+      const current = stops.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey
+        ? (current <= 0 ? stops.length : current) - 1
+        : (current + 1) % stops.length;
+      e.preventDefault();
+      stops[next].focus();
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    document.addEventListener('keydown', handleKey);
+
+    return () => {
+      behind.forEach((el) => el.removeAttribute('aria-hidden'));
+      desktop.removeEventListener('change', closeOnDesktop);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [isOpen]);
+
   // Close mobile navigation drawer on route transition
   useEffect(() => {
     setIsOpen(false);
@@ -58,6 +106,7 @@ export default function Header() {
   return (
     <>
       <header
+        ref={headerRef}
         className={`fixed top-0 w-full z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-[#04208B]/20 backdrop-blur-md border-b border-[#1C65CE]/60 py-2.5 shadow-2xl'
@@ -119,8 +168,9 @@ export default function Header() {
             {/* Mobile / Tablet Menu Button */}
             <div className="lg:hidden flex items-center">
               <button
+                ref={menuButtonRef}
                 onClick={() => setIsOpen(!isOpen)}
-                className="text-[#EDEADE] p-2.5 rounded-xl bg-[#1C65CE]/30 border border-[#1C65CE]/50 focus:outline-none z-50 relative active:scale-95 transition-transform"
+                className="text-[#EDEADE] p-2.5 rounded-xl bg-[#1C65CE]/30 border border-[#1C65CE]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD532] z-50 relative active:scale-95 transition-transform"
                 aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isOpen}
               >
@@ -133,11 +183,11 @@ export default function Header() {
 
       {/* Fullscreen Mobile Overlay Drawer */}
       <div
+        ref={drawerRef}
         className={`fixed inset-0 z-40 bg-[#04208B]/98 backdrop-blur-2xl transition-all duration-300 lg:hidden flex flex-col justify-center items-center ${
           isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
         role="dialog"
-        aria-modal="true"
         aria-label="Mobile Navigation Menu"
       >
         <div className="w-full max-w-sm px-6 flex flex-col items-center gap-3">

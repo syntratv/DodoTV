@@ -29,9 +29,6 @@ const BRAND = CONSTANTS.BRAND_NAME;
 const FOCUS_KEYWORD = CONSTANTS.FOCUS_KEYWORD;
 const LANGUAGE = CONSTANTS.LANGUAGE || 'en-US';
 
-const clampTitle = (s: string, max = 60): string =>
-  s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
-
 const clampDescription = (s: string, max = 160): string =>
   s.length <= max ? s : s.slice(0, max - 3).trimEnd() + '...';
 
@@ -187,6 +184,10 @@ function extractQuickFacts(post: Partial<BlogPost>): { label: string; value: str
   ];
 }
 
+// Only the slugs listed below exist. Any other address gets the prebuilt 404
+// instead of being rendered on the server.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
@@ -204,9 +205,8 @@ export async function generateMetadata({ params }: Props) {
     };
   }
 
-  const shortTitle = clampTitle(
-    post.metatitle || post.title
-  );
+  // The authored title is used whole; search engines shorten long titles themselves.
+  const shortTitle = post.metatitle || post.title;
 
   const description = clampDescription(
     post.metadescription ||
@@ -250,7 +250,7 @@ export async function generateMetadata({ params }: Props) {
       publishedTime: post.date,
       modifiedTime: post.date,
       authors: [post.author],
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: imageUrl, alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -296,7 +296,12 @@ export default async function BlogPostPage({ params }: Props) {
   const faqs = extractFAQs(post.content);
   const relatedPosts = getRelatedPosts(post, blogPosts, 3);
   const articleHeadings = extractHeadings(safeContent);
-  const wordCount = post.content.replace(/<[^>]*>/g, '').split(/\s+/).filter(Boolean).length;
+  // Count article words only, not the CSS in the shared <style> block.
+  const wordCount = post.content
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<[^>]*>/g, '')
+    .split(/\s+/)
+    .filter(Boolean).length;
   const quickFacts = extractQuickFacts(post);
 
   const whatsappIboMsg = encodeURIComponent(
@@ -347,8 +352,6 @@ export default async function BlogPostPage({ params }: Props) {
           '@id': `${canonicalUrl}/#primaryimage`,
           url: schemaImageUrl,
           contentUrl: schemaImageUrl,
-          width: 1200,
-          height: 630,
           caption: post.title,
           representativeOfPage: true,
         },

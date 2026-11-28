@@ -1,5 +1,4 @@
-'use client';
-
+// Server component: no browser state, so related posts and date formatting stay on the server.
 import Link from 'next/link';
 import Image from 'next/image';
 import {

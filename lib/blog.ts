@@ -36,7 +36,7 @@ export const ARTICLE_STYLE_BLOCK = `
 
   /* ---------- TABLE ---------- */
   .comparison-table {
-    margin: 2.5rem 0; border-radius: 1.25rem; overflow: hidden;
+    margin: 2.5rem 0; border-radius: 1.25rem; overflow-x: auto; overflow-y: hidden;
     border: 3px solid #1E40AF; box-shadow: 0 15px 40px rgba(10,10,12,0.14);
   }
   .comparison-table table { width: 100%; border-collapse: collapse; background: #FFFFFF; }
@@ -240,6 +240,21 @@ export const ARTICLE_STYLE_BLOCK = `
   .pricing-card-meta { font-weight: 700; font-size: 0.85rem; color: rgba(10,10,12,0.65); margin-bottom: 1.25rem; }
   .pricing-card-cta { display: inline-block; background: #1E40AF; color: #FFFFFF; padding: 0.65rem 1.5rem; border-radius: 999px; font-weight: 900; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; transition: all 0.3s ease; }
   .pricing-card-cta:hover { background: #1E3A8A; transform: scale(1.05); }
+
+  /* ---------- PHONES ---------- */
+  @media (max-width: 639px) {
+    /* Tighter cells so more columns fit; the rest can be swiped. */
+    .comparison-table thead th { padding: 0.75rem 0.6rem; font-size: 0.68rem; letter-spacing: 0; }
+    .comparison-table tbody td { padding: 0.7rem 0.6rem; font-size: 0.8rem; }
+
+    /* Number above the text, so the answer gets the full card width. */
+    .faq-card { flex-direction: column; gap: 1rem; padding: 1.25rem; }
+    .faq-card:hover { transform: none; }
+    .faq-number { width: 3rem; height: 3rem; font-size: 1.1rem; border-radius: 0.9rem; }
+    .faq-content { flex: none; width: 100%; }
+    .faq-answer { padding-left: 0.9rem; }
+    .faq-section-header { flex-wrap: wrap; }
+  }
 </style>
 `;
 
@@ -269,6 +284,275 @@ export const buildFAQItem = (
 // ---------------------------------------------------------------------------
 export const blogPosts: BlogPost[] = [
 
+
+
+{
+  id: "7",
+  slug: "iptv-smarters-pro-app-guide",
+  metatitle: `IPTV Smarters Pro App: Complete Setup Guide for iPhone, Firestick, Roku, Windows & Android`,
+  metadescription: `IPTV Smarters Pro app guide for iPhone, Firestick, Roku, Windows and Android. Learn how to install, log in, fix common errors and stream in 4K with Dodo IPTV.`,
+  title: `IPTV Smarters Pro App: The Complete Guide for iPhone, Firestick, Roku, Windows and Android`,
+  description: `Learn how the IPTV Smarters Pro app works on iPhone, Firestick, Roku, Windows and Android. Step-by-step installation, Xtream Codes login, troubleshooting and 4K streaming tips.`,
+  excerpt: `IPTV Smarters Pro is one of the most popular IPTV players in 2026. This guide explains how to install and use it on iPhone, Firestick, Roku, Windows and Android, and how to connect it to Dodo IPTV in under 10 minutes.`,
+  date: "2026-11-28",
+  author: "Olivia",
+  keywords: [
+    "IPTV Smarters Pro app",
+    "IPTV Smarters Pro iPhone app",
+    "IPTV Smarters Pro Firestick",
+    "IPTV Smarters Pro Roku",
+    "IPTV Smarters Pro Windows",
+    "IPTV Smarters Pro Android",
+    "how to install IPTV Smarters Pro",
+    "IPTV Smarters Pro Xtream Codes",
+    "IPTV Smarters Pro login",
+    "best IPTV player 2026",
+    "Dodo IPTV Smarters Pro",
+    "IPTV Smarters Pro setup guide"
+  ],
+  image: "/img/blog/article-02/image-02.webp",
+  category: "guides",
+  readTime: "13 min read",
+  featured: false,
+  quality: "4K Ultra HD",
+  device: "iPhone, iPad, Firestick, Roku, Windows, Android & Android TV",
+  player: "IPTV Smarters Pro",
+  events: "NFL, NBA, UFC, Premier League, AFL, NRL",
+  content: `
+${ARTICLE_STYLE_BLOCK}
+
+<p>
+  If you have spent any time researching IPTV players, you have almost certainly encountered the IPTV Smarters Pro app. It is one of the most widely used media players in the IPTV ecosystem, and for good reason: it is fast, stable, and works consistently across an unusually wide range of devices. But there is a critical distinction that many new users miss. IPTV Smarters Pro is not an IPTV service. It does not supply channels, movies, or television content. It is a player, a piece of software that organizes and plays the playlist or account details you receive from a separate IPTV provider.
+</p>
+
+<p>
+  Understanding this distinction is the first step toward a smooth setup. Once you have valid login credentials from a provider, IPTV Smarters Pro becomes the interface through which you access live television, video-on-demand libraries, and electronic programme guides. This guide explains how the app works, how to install it on iPhone, Firestick, Roku, Windows, and Android, and how to connect it to a Dodo IPTV subscription so you can start streaming in 4K within minutes.
+</p>
+
+<!-- Image 1 description: A clean overview showing the IPTV Smarters Pro app running on a phone, Firestick, laptop and Smart TV, with a simple label confirming that the app is a player and the content comes from the IPTV provider. -->
+<img src="/img/blog/article-03/image-01.webp" alt="IPTV Smarters Pro app running on iPhone, Firestick, Windows and Android devices" class="article-image" />
+
+<h2>What the IPTV Smarters Pro App Actually Does</h2>
+
+<p>
+  IPTV Smarters Pro is a media player application developed by Smarters Tech Solutions. It supports two primary login methods: the Xtream Codes API, which requires a server URL, username, and password, and M3U playlist URLs, which are single links that point to a playlist file. Once you enter either set of credentials, the app retrieves your channel list, organizes it into categories such as Live TV, Movies, and Series, and provides a built-in video player for playback.
+</p>
+
+<p>
+  The app includes a solid feature set that justifies its popularity. It supports electronic programme guides (EPG), parental controls with PIN protection, favorites management, multi-user profiles, and catch-up television where the provider supports it. On mobile devices, it supports Picture-in-Picture mode and Chromecast casting. On desktop, it offers keyboard shortcuts and multi-monitor support. The interface is clean and responsive, and the app handles 4K streams without the stuttering that plagues many competitor applications.
+</p>
+
+<p>
+  What the app does not do is provide content. The app "does not contain or provide any media content. Users must have their own playlist or subscription from a compatible IPTV service provider." This is not a limitation unique to Smarters Pro; it is how media player applications work. The player is the tool. The provider is the source. That is why we always recommend pairing IPTV Smarters Pro with a reliable service such as <a href="/pricing" class="internal-link">Dodo IPTV</a>, which supplies the Xtream Codes credentials the app needs to load channels.
+</p>
+
+<div class="info-box">
+  <strong>Quick tip:</strong> If you are still deciding between login formats, our guide to <a href="/blog/m3u-url-vs-xtream-codes-iptv" class="internal-link">M3U URL vs Xtream Codes</a> explains the difference. Dodo IPTV supplies credentials in the Xtream Codes API format, which IPTV Smarters Pro supports natively.
+</div>
+
+<h2>IPTV Smarters Pro on iPhone and iPad</h2>
+
+<p>
+  The IPTV Smarters Pro iPhone app is available directly from the App Store. Search for "Smarters Pro IPTV Player" and verify that the developer is listed correctly before downloading. The app is free to download, though some premium features may require in-app purchases.
+</p>
+
+<p>
+  Once installed, open the application and select your login method. If your provider supplied Xtream Codes credentials, choose "Login with Xtream Codes API." You will see four fields: a playlist name (which can be anything memorable), the server URL, your username, and your password. Enter the server URL exactly as provided, including the http:// or https:// prefix. Usernames and passwords are typically case-sensitive, so take care with uppercase and lowercase characters.
+</p>
+
+<p>
+  If your provider supplied an M3U URL instead, select the M3U option and paste the complete link. After submitting your details, the app authenticates with the server and downloads your channel groups, EPG data, and on-demand libraries. The first load may take a minute or two while the app builds its local cache. Subsequent launches will be instant.
+</p>
+
+<h3>Key iPhone Features</h3>
+
+<ul>
+  <li><strong>Swipe navigation:</strong> Move between Live TV, Movies, and Series tabs with a single gesture.</li>
+  <li><strong>Favorites:</strong> Long-press any channel to add it to your favorites list.</li>
+  <li><strong>Picture-in-Picture:</strong> Keep watching while using other apps on your iPhone or iPad.</li>
+  <li><strong>AirPlay:</strong> Cast playback to an Apple TV or AirPlay-compatible display without additional configuration.</li>
+  <li><strong>EPG grid:</strong> Browse a scrollable programme guide with programme details and scheduling.</li>
+</ul>
+
+<h2>IPTV Smarters Pro on Firestick and Android TV</h2>
+
+<p>
+  The Firestick installation requires a different approach because the official APK is not listed in the Amazon Appstore. You will need to sideload the application using the Downloader app. This is a standard procedure for Firestick users and does not require technical expertise beyond following a sequence of steps.
+</p>
+
+<ol>
+  <li><strong>Install Downloader:</strong> Open the Amazon Appstore on your Firestick and install the Downloader app.</li>
+  <li><strong>Enable unknown apps:</strong> In Firestick Settings, go to My Fire TV, then Developer Options, and enable "Install Unknown Apps" for Downloader.</li>
+  <li><strong>Download the APK:</strong> Open Downloader and enter the URL for a trusted APK source, then download the IPTV Smarters Pro file.</li>
+  <li><strong>Install the app:</strong> Follow the on-screen prompt to install the APK once the download completes.</li>
+  <li><strong>Log in:</strong> Open IPTV Smarters Pro and enter your Xtream Codes or M3U credentials exactly as supplied by your provider.</li>
+</ol>
+
+<p>
+  On Android TV and Google TV devices, the process is similar. The official APK can be sideloaded through Downloader, or you may find the app available through alternative app stores depending on your device and region. The Android version of Smarters Pro is the most feature-rich, supporting external players like MX Player and VLC, Chromecast casting, and multi-profile management. If a particular channel produces a black screen, switching to an external player often resolves the issue.
+</p>
+
+<p>
+  For a deeper walkthrough of the Firestick installation, our <a href="/blog/iptv-on-samsung-lg-smart-tv" class="internal-link">Smart TV and streaming device setup guide</a> covers compatible players and device-specific configuration.
+</p>
+
+<h2>IPTV Smarters Pro on Roku</h2>
+
+<p>
+  Roku does not have a native IPTV Smarters Pro app in its channel store, which means installation requires a sideloading method. This is more involved than the Firestick process but is achievable with a computer and a few minutes of patience.
+</p>
+
+<ol>
+  <li><strong>Enable Developer Options:</strong> Using the Roku remote, press Home three times, Up twice, Right once, Left once, Right once, Left once, and Right once. Note the IP address displayed on screen, enable the installer, and create a webserver password.</li>
+  <li><strong>Add the channel code:</strong> Sign into your Roku account at my.roku.com and use the "Add channel with a code" option to add the Smarters channel to your account.</li>
+  <li><strong>Download the package:</strong> Download the IPTV Smarters package from the official source and save it to your computer.</li>
+  <li><strong>Upload and install:</strong> Open a browser and enter your Roku's IP address, sign in with the username <strong>rokudev</strong> and the password you created earlier, then upload the package file and click Install.</li>
+  <li><strong>Launch the app:</strong> Return to your Roku and open the newly installed channel to log in with your credentials.</li>
+</ol>
+
+<p>
+  The Roku version of IPTV Smarters is functional but may lack some of the advanced features available on Android and iOS. It handles the core tasks: logging in, browsing channels, and playing streams. If you find the sideloading process too cumbersome, an alternative is to use a different IPTV player that has a native Roku channel, or to cast from your phone to the Roku using the mobile app.
+</p>
+
+<h2>IPTV Smarters Pro on Windows</h2>
+
+<p>
+  The Windows version of IPTV Smarters Pro is a desktop application that mirrors the mobile interface but takes advantage of mouse and keyboard input. Download the installer from the official Smarters Pro website and run the .exe file. The installation is straightforward and does not require any special configuration.
+</p>
+
+<p>
+  After launching the application, log in with your provider credentials using the same Xtream Codes or M3U method described above. The desktop interface includes a sidebar for Live TV, Movies, Series, Catch-Up, EPG, and Settings. Right-clicking on a channel opens a context menu for adding favorites or viewing channel information. The scroll wheel navigates long lists, and double-clicking toggles fullscreen mode.
+</p>
+
+<h3>Windows Keyboard Shortcuts</h3>
+
+<div class="comparison-table">
+  <table>
+    <thead>
+      <tr>
+        <th>Shortcut</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Space</td><td>Play or pause the current stream</td></tr>
+      <tr><td>F</td><td>Toggle fullscreen mode</td></tr>
+      <tr><td>M</td><td>Mute or unmute audio</td></tr>
+      <tr><td>Ctrl + F</td><td>Open the search field</td></tr>
+      <tr><td>Esc</td><td>Exit fullscreen or return to the previous screen</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<img src="/img/blog/article-05/image-02.webp" alt="IPTV Smarters Pro app running on iPhone, Firestick, Windows and Android devices" class="article-image" />
+
+<p>
+  The Windows version truly shines when used with multiple monitors. You can drag the IPTV Smarters window to a second monitor, press F11 for fullscreen, and continue working on your primary display. For sports fans who want to keep a game on while working, this multi-monitor capability is genuinely useful. One limitation worth noting: some premium features available on the mobile versions are not supported on Windows, so the core functionality remains live TV, VOD playback, and EPG.
+</p>
+
+<h2>IPTV Smarters Pro on Android Phones and Tablets</h2>
+
+<p>
+  The Android version is the most complete implementation of IPTV Smarters Pro. Install the app from the Google Play Store or sideload the APK from a trusted source. After logging in, the Android app offers features that are either limited or unavailable on other platforms.
+</p>
+
+<ul>
+  <li><strong>Chromecast support:</strong> Cast any channel or movie to a Chromecast-enabled television with a single tap.</li>
+  <li><strong>External player integration:</strong> Use MX Player or VLC for playback when a particular codec or subtitle format causes issues.</li>
+  <li><strong>Multi-user profiles:</strong> Keep favorites and viewing history separate for different household members.</li>
+  <li><strong>Parental controls:</strong> Lock specific categories or channels behind a PIN for family-friendly viewing.</li>
+</ul>
+
+<p>
+  The Android interface is optimized for both touch and remote control input, making it suitable for phones, tablets, and Android TV boxes alike. Swipe gestures navigate between sections, long-press opens context menus, and the back button returns to the previous screen. If you are using an Android TV box with a remote, the directional pad navigates the interface without any issues.
+</p>
+
+<h2>Connecting IPTV Smarters Pro to Dodo IPTV</h2>
+
+<p>
+  The setup process is identical across every platform. You install IPTV Smarters Pro from its official source, open the login screen, select the Xtream Codes API method, and enter the server URL, username, and password that Dodo IPTV sends you after activation. Do not add a trailing slash, do not add any extra spaces, and copy-paste rather than type. Typos in the server URL are the number one cause of login failures on every player.
+</p>
+
+<p>
+  Once the login is accepted, the player downloads your full playlist in the background. The first sync takes about 60 to 90 seconds on a Firestick 4K Max and about two minutes on an older device. After that, the playlist is cached locally and the app launches instantly on every subsequent open. Dodo IPTV delivers 36,000+ live channels, 120,000+ movies and series, and full live sports coverage, all accessible through the same IPTV Smarters Pro interface.
+</p>
+
+<div class="info-box">
+  <strong>Ready to start?</strong> Browse the <a href="/pricing" class="internal-link">Dodo IPTV pricing page</a> to choose a plan, then follow the <a href="/setup" class="internal-link">Dodo IPTV setup guide</a> for device-specific instructions. Credentials are delivered on WhatsApp within minutes of activation.
+</div>
+
+<h2>Common IPTV Smarters Pro Problems and How to Fix Them</h2>
+
+<p>
+  Even with a reliable player like Smarters Pro, things can go wrong. Most issues fall into a few predictable categories, and each has a straightforward fix.
+</p>
+
+<h3>Login Details Are Rejected</h3>
+
+<p>
+  If the app rejects your login details, the cause is almost always a typo. Server URLs are particularly error-prone because they are long and contain characters that are easy to mistype. Copy and paste the credentials if possible rather than typing them manually. Check for trailing spaces, missing characters, and incorrect capitalization. If the details are correct but the login still fails, ask your provider to confirm that the account is active and that the credentials have not changed.
+</p>
+
+<h3>Channels Buffer Constantly</h3>
+
+<p>
+  If the playlist loads but channels buffer constantly, the issue is usually network-related rather than app-related. Test your internet speed on the device experiencing the problem, not on your phone. If the speed is below 15 Mbps for HD or 25 Mbps for 4K, the connection is the bottleneck. Switching to Ethernet or moving closer to the router will often resolve the issue. Changing the DNS settings to Cloudflare (1.1.1.1) or Google (8.8.8.8) can also help if your ISP is throttling streaming traffic.
+</p>
+
+<h3>A Single Channel Shows a Black Screen</h3>
+
+<p>
+  If a specific channel shows a black screen but others work, the problem is likely codec-related. In the Smarters Pro settings, try switching between the built-in player and an external player like MX Player or VLC. On Android devices, external players often handle unusual codecs more gracefully than the built-in player. If the problem persists across multiple players, report the specific channel to your provider.
+</p>
+
+<h3>The EPG Is Empty</h3>
+
+<p>
+  If the EPG is empty, the cause is usually on the provider side. The EPG data comes from your IPTV service, not from Smarters Pro itself. Check with your provider to confirm whether EPG information is included in your subscription. If it is, verify that the EPG URL has been entered correctly in the app settings and allow time for it to sync.
+</p>
+
+<h2>Optimizing IPTV Smarters Pro for 4K Streaming</h2>
+
+<p>
+  A few settings make the player perform better with any IPTV service. First, enable hardware decoding in the player settings. Software decoding is more compatible but uses more CPU and can cause frame drops on 4K streams. Second, set the buffer size to the medium setting. Very small buffers cause stuttering on live sport. Very large buffers introduce channel-change delay. Third, disable any auto-sleep or screensaver features so the stream does not pause during long events.
+</p>
+
+<p>
+  Fourth, clear the player cache every two weeks if you use a Firestick Lite or another device with limited storage. Cached thumbnails and EPG data accumulate over time and can slow the player down. Clearing the cache takes twenty seconds and keeps playback smooth. For a broader look at network and player optimization, see our <a href="/blog/fix-iptv-buffering-2026" class="internal-link">complete IPTV buffering troubleshooting guide</a>.
+</p>
+
+<div class="faq-section-header">
+  <h2>Frequently Asked Questions</h2>
+  <span class="faq-section-badge">05 Questions</span>
+</div>
+
+<div class="faq-container">
+  ${buildFAQItem('Is IPTV Smarters Pro free to use?', 'IPTV Smarters Pro is free to download on all platforms, including the iPhone app and the Firestick APK. Some premium features and in-app purchases may be available, but the core player, Xtream Codes login, EPG, and 4K playback work without payment. The app does not include channels or content; you need a separate IPTV subscription such as Dodo IPTV to supply the credentials.', true, 0)}
+  ${buildFAQItem('Does IPTV Smarters Pro work on Roku?', 'Roku does not have a native IPTV Smarters Pro channel, so installation requires sideloading through Roku Developer Mode and uploading the package from a computer. The app works once installed, but some advanced features may be limited. For Roku households that want a simpler setup, consider casting from the iPhone or Android app, or choose a player with a native Roku channel.', false, 1)}
+  ${buildFAQItem('What is the difference between Xtream Codes and M3U in IPTV Smarters Pro?', 'Xtream Codes uses three separate fields: server URL, username, and password. M3U uses a single playlist URL. IPTV Smarters Pro supports both. Dodo IPTV supplies credentials in the Xtream Codes API format, which is the recommended option because it loads the full channel list, EPG, and on-demand library automatically after login.', false, 2)}
+  ${buildFAQItem('Why does IPTV Smarters Pro say invalid username or password?', 'This message usually means the credentials entered in the app do not match the details supplied by your provider. Check the server URL, username, and password carefully for typos, extra spaces, or incorrect capitalization. If everything matches, ask your provider to confirm the account is active and that the Xtream Codes credentials have not changed. Do not change the server address without confirmation.', false, 3)}
+  ${buildFAQItem('Can I use IPTV Smarters Pro on multiple devices?', 'Yes. IPTV Smarters Pro can be installed on iPhone, Firestick, Roku, Windows, Android, and Android TV. The number of devices you can stream on simultaneously depends on your IPTV subscription plan, not the player. Dodo IPTV supports one, two, or three simultaneous screens depending on the plan you choose, and device changes are unlimited and free.', false, 4)}
+</div>
+
+<h2>Our Honest Take</h2>
+
+<p>
+  IPTV Smarters Pro earns its reputation as one of the best IPTV players available. It is fast, stable, and genuinely cross-platform in a way that few competitors manage. The iPhone app is polished and supports AirPlay and Picture-in-Picture. The Firestick version handles 4K streams without stuttering on hardware as modest as the Firestick Lite. The Windows application is a genuinely useful desktop tool rather than an afterthought. And the Android version offers the deepest feature set of any platform.
+</p>
+
+<p>
+  The Roku situation is the weakest link. Sideloading is not for everyone, and the process may feel daunting for users who are not comfortable enabling developer options and uploading packages through a web browser. If Roku is your primary device, it may be worth considering an alternative player with native Roku support, or using an external streaming device for IPTV.
+</p>
+
+<p>
+  The most important thing to understand is that IPTV Smarters Pro is a player, not a service. It will not give you channels on its own. You need valid credentials from a legitimate IPTV provider. Once you have those credentials, Smarters Pro is an excellent choice for organizing and watching your content across virtually any device you own.
+</p>
+
+<p>
+  At Dodo IPTV, customers receive Xtream Codes credentials on WhatsApp within minutes of activation, plus a <a href="/setup" class="internal-link">step-by-step setup guide</a> for every supported device. If you are ready to pair IPTV Smarters Pro with a service built for peak-hour stability, browse the <a href="/pricing" class="internal-link">Dodo IPTV pricing page</a> and choose the plan that fits your household.
+</p>
+`,
+},
 
 
 
@@ -724,7 +1008,7 @@ ${ARTICLE_STYLE_BLOCK}
 </ol>
 
 <p>
-  If you are still setting up your service, our <a href="/guide" class="internal-link">IPTV setup guide</a> can help you understand the basic installation process. Getting the application and login details configured correctly from the beginning can prevent many avoidable setup problems.
+  If you are still setting up your service, our <a href="/setup" class="internal-link">IPTV setup guide</a> can help you understand the basic installation process. Getting the application and login details configured correctly from the beginning can prevent many avoidable setup problems.
 </p>
 
 <div class="faq-section-header">
@@ -1068,7 +1352,7 @@ ${ARTICLE_STYLE_BLOCK}
 </p>
 
 <p>
-  You can find more information about supported devices and the setup process in our <a href="/guide">IPTV setup guide</a>.
+  You can find more information about supported devices and the setup process in our <a href="/setup">IPTV setup guide</a>.
 </p>
 
 <h2>Common M3U URL and Xtream Codes Problems</h2>
@@ -1156,7 +1440,7 @@ ${ARTICLE_STYLE_BLOCK}
 </p>
 
 <p>
-  You can explore available plans on our <a href="/pricing">Dodo IPTV pricing page</a> or visit the <a href="/guide">setup guide</a> for more information about compatible devices and installation.
+  You can explore available plans on our <a href="/pricing">Dodo IPTV pricing page</a> or visit the <a href="/setup">setup guide</a> for more information about compatible devices and installation.
 </p>
 
 <div class="faq-section-header">
@@ -1280,7 +1564,7 @@ ${ARTICLE_STYLE_BLOCK}
 </ul>
 
 <p>
-  IPTV providers do not all use the same account format. Some provide an M3U playlist URL, while others provide a server address, username, and password for an Xtream Codes-compatible login. The application must support the format you receive. If you are unfamiliar with these options, our guide to <a href="/blog/m3u-url-vs-xtream-codes">M3U URL vs Xtream Codes</a> explains how they differ and what information each method requires.
+  IPTV providers do not all use the same account format. Some provide an M3U playlist URL, while others provide a server address, username, and password for an Xtream Codes-compatible login. The application must support the format you receive. If you are unfamiliar with these options, our guide to <a href="/blog/m3u-url-vs-xtream-codes-iptv">M3U URL vs Xtream Codes</a> explains how they differ and what information each method requires.
 </p>
 
 <h2>How to Set Up IPTV on a Samsung Smart TV</h2>
@@ -1438,7 +1722,7 @@ ${ARTICLE_STYLE_BLOCK}
 </p>
 
 <p>
-  If you need help choosing a player or understanding the setup process, use the <a href="/guide">Dodo IPTV setup guide</a> as a starting point. You can also review the available <a href="/pricing">Dodo IPTV subscription options</a> before deciding which plan is appropriate for your requirements. Always check the service's current terms, supported devices, and any applicable content rights before subscribing.
+  If you need help choosing a player or understanding the setup process, use the <a href="/setup">Dodo IPTV setup guide</a> as a starting point. You can also review the available <a href="/pricing">Dodo IPTV subscription options</a> before deciding which plan is appropriate for your requirements. Always check the service's current terms, supported devices, and any applicable content rights before subscribing.
 </p>
 
 <p>
@@ -1576,7 +1860,7 @@ ${ARTICLE_STYLE_BLOCK}
 </p>
 
 <p>
-  If you are setting up Dodo IPTV, start by confirming the login format supplied with your account and selecting a player that supports it on your device. Use the <a href="/guide">IPTV setup guide</a> if you need additional help, and review the available <a href="/pricing">subscription information</a> before choosing a plan. A compatible app, accurate login details, and a reliable network are the foundations of a straightforward Smart TV setup.
+  If you are setting up Dodo IPTV, start by confirming the login format supplied with your account and selecting a player that supports it on your device. Use the <a href="/setup">IPTV setup guide</a> if you need additional help, and review the available <a href="/pricing">subscription information</a> before choosing a plan. A compatible app, accurate login details, and a reliable network are the foundations of a straightforward Smart TV setup.
 </p>
 `,
 },

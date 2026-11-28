@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
-import { CONSTANTS } from '@/lib/seo';
+import { CONSTANTS, FREE_TRIAL_URL } from '@/lib/seo';
 import {
   PlayCircle,
   ShieldCheck,
@@ -108,6 +108,8 @@ function DodoIptvFAQItem({ q, a }: { q: string; a: string }) {
 }
 
 export default function DodoIptvPage() {
+  // Only the two image sliders wait for the browser: server-rendering them added
+  // enough HTML to slow first paint. Text sections are rendered on the server.
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -128,12 +130,11 @@ export default function DodoIptvPage() {
             fetchPriority="high"
             className="object-cover object-center brightness-[0.22]"
             sizes="100vw"
-            quality={85}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#000814]/20 via-[#000814]/10 to-[#000814]/20" />
         </div>
 
-        <FadeIn className="relative z-10 max-w-5xl mx-auto flex flex-col items-center justify-center my-auto w-full">
+        <div className="hero-enter relative z-10 max-w-5xl mx-auto flex flex-col items-center justify-center my-auto w-full">
           <div className="inline-flex items-center gap-2 bg-[#1C65CE]/20 border border-[#1C65CE]/40 px-5 py-2 rounded-full mb-6 backdrop-blur-md">
             <Medal className="w-4 h-4 text-[#FFD532]" />
             <span className="text-[#EDEADE] font-extrabold text-xs uppercase tracking-widest flex items-center gap-2">
@@ -157,12 +158,14 @@ export default function DodoIptvPage() {
             >
               Get {BRAND} Now
             </Link>
-            <Link
-              href="/free-trial"
+            <a
+              href={FREE_TRIAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto text-center whitespace-nowrap py-3.5 px-8 rounded-full bg-[#04208B]/80 text-[#EDEADE] border border-[#EDEADE]/20 font-black text-sm hover:bg-[#1C65CE]/20 transition-all hover:scale-105 uppercase tracking-wider flex items-center justify-center gap-2 shrink-0 backdrop-blur-md"
             >
               <PlayCircle className="w-5 h-5 text-[#FFD532] shrink-0" /> Claim Free Trial
-            </Link>
+            </a>
           </div>
 
           <div className="mt-12 flex flex-wrap justify-center gap-6 text-xs md:text-sm text-[#EDEADE] font-bold uppercase tracking-widest bg-[#EDEADE]/5 backdrop-blur-md px-8 py-4 rounded-3xl border border-[#EDEADE]/10 shadow-2xl">
@@ -176,7 +179,7 @@ export default function DodoIptvPage() {
               <CheckCircle2 className="w-5 h-5 text-[#FFD532]" /> Works On Any Player App
             </span>
           </div>
-        </FadeIn>
+        </div>
       </section>
 
       {/* 3 STEP SETUP */}
@@ -444,7 +447,7 @@ export default function DodoIptvPage() {
 
           {/* Small trust row */}
           <FadeIn className="mt-14 max-w-4xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { icon: Zap, label: 'Instant Delivery' },
                 { icon: ShieldCheck, label: 'API Compatible' },
@@ -492,7 +495,7 @@ export default function DodoIptvPage() {
 
       {/* PRICING SECTION */}
       <div className="min-h-[600px] bg-[#04208B]" id="pricing-section">
-        {isMounted ? <PricingSection /> : <div className="h-[600px] bg-transparent" />}
+        <PricingSection />
       </div>
 
       {/* MOVIE SLIDER */}
@@ -520,7 +523,7 @@ export default function DodoIptvPage() {
 
       {/* GLOBAL SERVER MAP */}
       <div className="min-h-[400px] bg-[#04208B]">
-        {isMounted ? <GlobalServerMap /> : <div className="h-[400px] bg-transparent" />}
+        <GlobalServerMap />
       </div>
 
       {/* CUSTOM FAQ */}
@@ -627,12 +630,14 @@ export default function DodoIptvPage() {
                 >
                   Choose Your Plan
                 </Link>
-                <Link
-                  href="/free-trial"
+                <a
+                  href={FREE_TRIAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full sm:w-auto text-center whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-2xl border border-[#1C65CE]/30 bg-[#f0ebd8] px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-widest text-[#04208B] hover:bg-[#1C65CE]/10 transition-all hover:scale-105 shrink-0 shadow-sm"
                 >
                   <PlayCircle className="h-4 w-4 text-[#1C65CE] shrink-0" /> Free 24h Trial
-                </Link>
+                </a>
               </div>
 
               <p className="mt-8 text-[11px] sm:text-xs font-black text-[#1C65CE] uppercase tracking-wider">

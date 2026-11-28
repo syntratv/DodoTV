@@ -65,8 +65,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/img/structer.webp`,
-        width: 1200,
-        height: 630,
+        width: 1254,
+        height: 1254,
         alt: `${BRAND} - 36,000+ live channels in 4K Ultra HD`,
       },
     ],
@@ -103,7 +103,7 @@ const DodoIptvPageSchema = () => {
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
         url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        logo: `${SITE_URL}/img/logo.png`,
         image: `${SITE_URL}/img/structer.webp`,
         description: `${BRAND} is a trusted IPTV provider with 36,000+ live channels and 120,000+ movies and TV shows in 4K Ultra HD.`,
         contactPoint: {
@@ -342,7 +342,7 @@ export default function DodoIptvLayout({
   return (
     <div className="w-full overflow-x-hidden min-h-screen flex flex-col bg-[#04208B] text-[#EDEADE]">
       <DodoIptvPageSchema />
-      <main className="flex-grow w-full">{children}</main>
+      <div className="flex-grow w-full">{children}</div>
     </div>
   );
 }

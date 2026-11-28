@@ -449,7 +449,7 @@ export default function ResellerPage() {
         />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <FadeIn>
+          <div className="hero-enter">
             <div className="inline-flex items-center gap-2 bg-[#1C65CE] px-5 py-2.5 rounded-full mb-8 shadow-lg shadow-[#1C65CE]/30 border border-[#FFD532]/30">
               <BadgeDollarSign className="w-4 h-4 text-[#FFD532] shrink-0" />
               <span className="text-[#EDEADE] font-black text-xs uppercase tracking-widest whitespace-nowrap">
@@ -502,7 +502,7 @@ export default function ResellerPage() {
                 24/7 Support
               </span>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
 

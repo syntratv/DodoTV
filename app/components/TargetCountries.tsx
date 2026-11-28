@@ -1,8 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useMemo } from 'react';
 import type { ReactElement } from 'react';
+import { marqueeStyle } from './marquee';
 
 // ---------------------------------------------------------------------------
 // SVG FLAG COMPONENTS
@@ -321,10 +321,9 @@ export default function CountryFlagsBar() {
         {/* Right fade */}
         <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-24 z-10 pointer-events-none bg-gradient-to-l from-[#FFD532] to-transparent" />
 
-        <motion.div
-          className="flex gap-3 sm:gap-4 w-max"
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+        <div
+          className="marquee flex gap-3 sm:gap-4 w-max"
+          style={marqueeStyle('0%', '-50%', 80)}
         >
           {loopItems.map((country, idx) => {
             const { Flag } = country;
@@ -351,7 +350,7 @@ export default function CountryFlagsBar() {
               </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

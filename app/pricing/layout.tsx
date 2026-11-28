@@ -75,8 +75,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/img/structer.webp`,
-        width: 1200,
-        height: 630,
+        width: 1254,
+        height: 1254,
         alt: `${BRAND} Pricing — 4K IPTV Subscription Plans`,
       },
     ],
@@ -112,42 +112,6 @@ export const metadata: Metadata = {
 const PricingPageSchema = () => {
   const currentDate = new Date().toISOString().split('T')[0];
 
-  // Common Digital Delivery Schema Specs
-  const digitalDeliveryDetails = {
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: '0',
-        currency: CONSTANTS.CURRENCY,
-      },
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: ['GB', 'US', 'AU'],
-      },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'DAY',
-        },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'DAY',
-        },
-      },
-    },
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      applicableCountry: ['GB', 'US', 'AU'],
-      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-    },
-  };
-
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -157,7 +121,7 @@ const PricingPageSchema = () => {
         name: BRAND,
         alternateName: `${BRAND} Streaming`,
         url: SITE_URL,
-        logo: `${SITE_URL}/img/iptv-logo.webp`,
+        logo: `${SITE_URL}/img/logo.png`,
         email: CONSTANTS.CONTACT?.email || '',
         telephone: CONSTANTS.CONTACT?.phone || '',
         contactPoint: {
@@ -172,7 +136,7 @@ const PricingPageSchema = () => {
         sameAs: Object.values(CONSTANTS.SOCIALS ?? {}),
       },
 
-      // PRODUCT - Pricing Offers with Digital Delivery
+      // PRODUCT - pricing offers
       {
         '@type': 'Product',
         '@id': `${PAGE_URL}/#product`,
@@ -187,13 +151,6 @@ const PricingPageSchema = () => {
         },
         sku: 'IPTV-PRICING',
         category: 'Streaming Service',
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '1255',
-          bestRating: '5',
-          worstRating: '1',
-        },
         offers: [
           {
             '@type': 'Offer',
@@ -205,7 +162,6 @@ const PricingPageSchema = () => {
             availability: 'https://schema.org/InStock',
             url: PAGE_URL,
             description: `3 month ${BRAND} subscription on 1 device with 36,000+ live channels and 120,000+ movies and TV shows.`,
-            ...digitalDeliveryDetails,
           },
           {
             '@type': 'Offer',
@@ -217,7 +173,6 @@ const PricingPageSchema = () => {
             availability: 'https://schema.org/InStock',
             url: PAGE_URL,
             description: `6 month ${BRAND} subscription on 1 device with 36,000+ live channels and 120,000+ movies and TV shows.`,
-            ...digitalDeliveryDetails,
           },
           {
             '@type': 'Offer',
@@ -229,7 +184,6 @@ const PricingPageSchema = () => {
             availability: 'https://schema.org/InStock',
             url: PAGE_URL,
             description: `12 month ${BRAND} subscription on 1 device with 36,000+ live channels and 120,000+ movies and TV shows.`,
-            ...digitalDeliveryDetails,
           },
           {
             '@type': 'Offer',
@@ -241,7 +195,6 @@ const PricingPageSchema = () => {
             availability: 'https://schema.org/InStock',
             url: PAGE_URL,
             description: `3 month ${BRAND} subscription on 2 devices with 36,000+ live channels and 120,000+ movies and TV shows.`,
-            ...digitalDeliveryDetails,
           },
           {
             '@type': 'Offer',
@@ -253,7 +206,6 @@ const PricingPageSchema = () => {
             availability: 'https://schema.org/InStock',
             url: PAGE_URL,
             description: `6 month ${BRAND} subscription on 2 devices with 36,000+ live channels and 120,000+ movies and TV shows.`,
-            ...digitalDeliveryDetails,
           },
           {
             '@type': 'Offer',
@@ -265,7 +217,6 @@ const PricingPageSchema = () => {
             availability: 'https://schema.org/InStock',
             url: PAGE_URL,
             description: `12 month ${BRAND} subscription on 2 devices with 36,000+ live channels and 120,000+ movies and TV shows.`,
-            ...digitalDeliveryDetails,
           },
           {
             '@type': 'Offer',
@@ -277,7 +228,6 @@ const PricingPageSchema = () => {
             availability: 'https://schema.org/InStock',
             url: PAGE_URL,
             description: `3 month ${BRAND} subscription on 3 devices with 36,000+ live channels and 120,000+ movies and TV shows.`,
-            ...digitalDeliveryDetails,
           },
           {
             '@type': 'Offer',
@@ -289,7 +239,6 @@ const PricingPageSchema = () => {
             availability: 'https://schema.org/InStock',
             url: PAGE_URL,
             description: `6 month ${BRAND} subscription on 3 devices with 36,000+ live channels and 120,000+ movies and TV shows.`,
-            ...digitalDeliveryDetails,
           },
           {
             '@type': 'Offer',
@@ -301,7 +250,6 @@ const PricingPageSchema = () => {
             availability: 'https://schema.org/InStock',
             url: PAGE_URL,
             description: `12 month ${BRAND} subscription on 3 devices with 36,000+ live channels and 120,000+ movies and TV shows.`,
-            ...digitalDeliveryDetails,
           },
         ],
       },
@@ -421,7 +369,7 @@ export default function PricingLayout({
   return (
     <div className="w-full overflow-x-hidden min-h-screen flex flex-col bg-[#04208B] text-[#EDEADE]">
       <PricingPageSchema />
-      <main className="flex-grow w-full">{children}</main>
+      <div className="flex-grow w-full">{children}</div>
     </div>
   );
 }

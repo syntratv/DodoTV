@@ -291,6 +291,10 @@ type Props = { params: Promise<{ slug: string }> };
 // ---------------------------------------------------------------------------
 // STATIC PARAMS
 // ---------------------------------------------------------------------------
+// Only the slugs listed below exist. Any other address gets the prebuilt 404
+// instead of being rendered on the server.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllCategorySlugs().map((slug) => ({ slug }));
 }
@@ -354,11 +358,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [`${SITE_URL}/img/background.webp`],
     },
+    // Owner policy: channel pages are not indexed. They stay crawlable so the directive is seen.
     robots: {
-      index: true,
+      index: false,
       follow: true,
       googleBot: {
-        index: true,
+        index: false,
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
@@ -400,12 +405,6 @@ export default async function ChannelCategoryPage({ params }: Props) {
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Channels',
-            item: `${SITE_URL}/channels`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
             name: categoryHeading,
             item: categoryUrl,
           },

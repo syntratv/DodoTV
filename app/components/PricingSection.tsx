@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { LazyMotion, domAnimation, m, AnimatePresence } from 'framer-motion';
 import { FadeIn, FadeInStagger, FadeInItem } from './AnimatedSection';
 import { CONSTANTS } from '@/lib/seo';
 import {
@@ -113,7 +113,7 @@ const AnimatedPrice = ({
   return (
     <span className={`inline-flex items-baseline ${className ?? ''}`}>
       <AnimatePresence mode="wait">
-        <motion.span
+        <m.span
           key={`${symbol}${value}`}
           initial={{ opacity: 0, y: -25, scale: 0.7 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -122,7 +122,7 @@ const AnimatedPrice = ({
           className="inline-block"
         >
           {symbol}{value}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </span>
   );
@@ -249,6 +249,7 @@ export default function PricingSection() {
   };
 
   return (
+    <LazyMotion features={domAnimation}>
     <section
       id="pricing-section"
       className="w-full py-24 md:py-32 px-4 sm:px-6 lg:px-8 relative z-10 scroll-mt-20 bg-[#081425] text-[#F8FAFC] overflow-hidden"
@@ -621,5 +622,6 @@ export default function PricingSection() {
         </FadeIn>
       </div>
     </section>
+    </LazyMotion>
   );
 }

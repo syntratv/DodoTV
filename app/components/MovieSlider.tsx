@@ -1,9 +1,9 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useState, useMemo } from 'react';
 import { CONSTANTS } from '@/lib/seo';
+import { marqueeStyle } from './marquee';
 
 const FOCUS_KEYWORD = CONSTANTS.FOCUS_KEYWORD;
 const SECONDARY_KEYWORD = CONSTANTS.SECONDARY_FOCUS_KEYWORD;
@@ -197,16 +197,16 @@ const InfiniteSlider = ({
         style={{ background: `linear-gradient(to left, ${fadeBgColor}, transparent)` }}
       />
 
-      <motion.div
-        className="flex w-max gap-4 md:gap-6 px-4"
-        animate={{ x: direction === 'left' ? [0, '-50%'] : ['-50%', 0] }}
-        transition={{ repeat: Infinity, repeatType: 'loop', duration, ease: 'linear' }}
+      <div
+        className="marquee flex w-max gap-4 md:gap-6 px-4"
+        style={
+          direction === 'left'
+            ? marqueeStyle('0%', '-50%', duration)
+            : marqueeStyle('-50%', '0%', duration)
+        }
       >
         {infiniteItems.map((item, idx) => {
           const key = `${item.id}-${idx}`;
-          const isFirstHalf = idx < items.length;
-          const isPriority = isFirstHalf && idx < 6;
-
           const isDuplicate = idx >= items.length;
           const altText = isDuplicate ? '' : item.alt;
 
@@ -214,7 +214,8 @@ const InfiniteSlider = ({
             <button
               key={key}
               onClick={scrollToPricing}
-              tabIndex={idx >= items.length ? -1 : 0}
+              // Decorative, hidden from screen readers: keep it out of the Tab order too.
+              tabIndex={-1}
               aria-hidden="true"
               className="flex-shrink-0 w-32 sm:w-40 md:w-48 lg:w-52 block cursor-pointer group text-left bg-transparent border-none p-0 transition-transform duration-300 hover:-translate-y-2"
             >
@@ -229,8 +230,7 @@ const InfiniteSlider = ({
                     width={208}
                     height={312}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="eager"
-                    priority={isPriority}
+                    loading="lazy"
                     sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, (max-width: 1024px) 192px, 208px"
                     onError={() =>
                       setFailedImages((prev) => ({ ...prev, [key]: true }))
@@ -243,7 +243,7 @@ const InfiniteSlider = ({
             </button>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 };

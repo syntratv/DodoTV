@@ -13,7 +13,7 @@ const PAGE_URL = `${SITE_URL}/reseller`;
 const PAGE_TITLE = `IPTV Reseller Program | ${BRAND}`;
 
 const PAGE_DESCRIPTION =
-  `Become a ${BRAND} IPTV reseller. Buy wholesale credits, ` +
+  `Become a ${BRAND} reseller. Buy wholesale credits, ` +
   `sell subscriptions at your own price, and manage every customer ` +
   `from a private reseller panel. Instant activation.`;
 
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/img/blog/article-reseller/cover.webp`,
-        width: 1200,
-        height: 630,
+        url: `${SITE_URL}/img/structer.webp`,
+        width: 1254,
+        height: 1254,
         alt: `${BRAND} IPTV Reseller Program`,
       },
     ],
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: [`${SITE_URL}/img/blog/article-reseller/cover.webp`],
+    images: [`${SITE_URL}/img/structer.webp`],
   },
   robots: {
     index: true,
@@ -112,7 +112,7 @@ const ResellerSchema = () => {
         '@id': `${PAGE_URL}/#service`,
         name: 'IPTV Reseller Program',
         description:
-          `Become a ${BRAND} IPTV reseller. Buy wholesale credits, ` +
+          `Become a ${BRAND} reseller. Buy wholesale credits, ` +
           `sell subscriptions at your own price, and manage every ` +
           `customer from a private reseller panel.`,
         provider: { '@id': `${SITE_URL}/#organization` },
@@ -196,7 +196,7 @@ export default function ResellerLayout({
   return (
     <div className="w-full overflow-x-hidden min-h-screen flex flex-col bg-[#04208B] text-[#EDEADE]">
       <ResellerSchema />
-      <main className="flex-grow w-full">{children}</main>
+      <div className="flex-grow w-full">{children}</div>
     </div>
   );
 }

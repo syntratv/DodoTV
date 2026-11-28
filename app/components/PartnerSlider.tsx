@@ -1,9 +1,9 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useMemo } from 'react';
 import { CONSTANTS } from '@/lib/seo';
+import { marqueeStyle } from './marquee';
 
 const FOCUS_KEYWORD = CONSTANTS.FOCUS_KEYWORD;
 const SECONDARY_KEYWORD = CONSTANTS.SECONDARY_FOCUS_KEYWORD;
@@ -75,19 +75,9 @@ export default function PartnerSlider() {
         <div className="absolute left-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-r from-[#09090B] via-[#09090B]/50 to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-l from-[#09090B] via-[#09090B]/50 to-transparent z-10 pointer-events-none" />
 
-        <motion.div
-          className="flex gap-12 md:gap-16 items-center w-max"
-          animate={{
-            x: [0, -animationDistancePartners],
-          }}
-          transition={{
-            x: {
-              repeat: Infinity,
-              repeatType: 'loop',
-              duration: 30,
-              ease: 'linear',
-            },
-          }}
+        <div
+          className="marquee flex gap-12 md:gap-16 items-center w-max"
+          style={marqueeStyle('0px', `-${animationDistancePartners}px`, 30)}
         >
           {sliderItems.map((partner, idx) => {
             const isDuplicate = idx >= partners.length;
@@ -114,7 +104,7 @@ export default function PartnerSlider() {
               </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
 
       {/* Row 2: Reverse Slider (Lower Row - Light Section Background) */}
@@ -123,19 +113,9 @@ export default function PartnerSlider() {
         <div className="absolute left-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-r from-[#E3DAC9] via-[#E3DAC9]/60 to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-24 md:w-32 bg-gradient-to-l from-[#E3DAC9] via-[#E3DAC9]/60 to-transparent z-10 pointer-events-none" />
 
-        <motion.div
-          className="flex gap-12 md:gap-16 items-center w-max"
-          animate={{
-            x: [-animationDistanceDevices, 0],
-          }}
-          transition={{
-            x: {
-              repeat: Infinity,
-              repeatType: 'loop',
-              duration: 28,
-              ease: 'linear',
-            },
-          }}
+        <div
+          className="marquee flex gap-12 md:gap-16 items-center w-max"
+          style={marqueeStyle(`-${animationDistanceDevices}px`, '0px', 28)}
         >
           {deviceItems.map((device, idx) => {
             const isDuplicate = idx >= devices.length;
@@ -162,7 +142,7 @@ export default function PartnerSlider() {
               </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </div>
   );
